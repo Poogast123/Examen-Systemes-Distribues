@@ -2,7 +2,7 @@ services:
   axon-server:
     image: axoniq/axonserver
     ports:
-      - "8024:8024" 
+      - "8024:8024"
       - "8124:8124"
   zookeeper:
     image: confluentinc/cp-zookeeper
