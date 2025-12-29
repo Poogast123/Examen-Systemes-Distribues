@@ -1,0 +1,21 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: analytics-service
+  cloud:
+    stream:
+      kafka:
+        streams:
+          binder:
+            brokers: localhost:9092
+            configuration:
+              default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+              default.value.serde: org.springframework.kafka.support.serializer.JsonSerde
+              commit.interval.ms: 1000
+      bindings:
+        analyticsFunction-in-0:
+          destination: order-events
+        analyticsFunction-out-0:
+          destination: analytics-results
